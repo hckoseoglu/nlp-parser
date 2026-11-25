@@ -240,6 +240,7 @@ D6  + I will be watching the moonlight.
 | E5 | Pronoun case | Should | see B1 |
 | E6 | Verb form required by an auxiliary | Must | see D1–D5 |
 | E7 | Complements required by the verb, incl. preposition | Must | see C1–C5 |
+| E8 | Reflexive pronoun – subject (person, number) | Should | – (found with the BLiMP pairs, added 25.11.2026) |
 
 ```
 E1  + She enjoys novels.
@@ -264,6 +265,19 @@ E4  + I will help my father tomorrow.
     * I will come last night.
     * We went to the village next year.
     * I came here big night.
+E8  + The students talked about themselves.
+    + I bought myself a present.
+    + Help yourself.
+    + Did you see yourself?
+    + We have helped ourselves.
+    + The man worked with himself.
+    * She helped themselves.
+    * The students talked about itself.
+    * I bought yourself a present.
+    * Help himself.
+    * Did you see myself?
+    * We have helped myself.
+    * The man worked with themselves.
 ```
 
 Note on E4: present tense with a future time is fine in English (*I am going to the school tomorrow*), so only past-with-future, future-with-past and present-with-past count as clashes.
@@ -359,8 +373,8 @@ The words come from the lexicon (`grammar/lexicon.txt`), which lists the source 
 | Tier | Constructions |
 |---|---|
 | Must | A1 A2 A6 A8 A9 · B2–B7 B8(nouns) B11 · C1–C4 C6 C7 · D1 · E1 E3 E4 E6 E7 |
-| Should | A3 A4 A5 A7 A10 · B1 B8(NPs) B9 B10 B13 · C5 · D2 D3 D4 · E2 E5 · V1–V5 |
+| Should | A3 A4 A5 A7 A10 · B1 B8(NPs) B9 B10 B13 · C5 · D2 D3 D4 · E2 E5 E8 · V1–V5 |
 | Could | B12 · C8 · D5 D6 |
 | Out | section F |
 
-Test sentences so far: 135 that must parse, 89 that must be rejected (224 in total).
+Test sentences so far: 141 that must parse, 96 that must be rejected (237 in total).

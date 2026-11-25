@@ -20,7 +20,8 @@
 #
 # The word before ":" in a constraint comment names its group:
 #   subject-verb, det-noun, verb-form, auxiliary, complement, time, case,
-#   bare-noun, time-noun, adverb     agreement checks (data/coverage.md, group E)
+#   bare-noun, time-noun, adverb,
+#   reflexive                        agreement checks (data/coverage.md, group E)
 #   ambiguity                        removes a second, equivalent analysis
 # Features and their values are listed in grammar/features.md.
 #
@@ -36,6 +37,7 @@ P = IN TO
 
 S -> NP VP               # A1        My friend | enjoys novels            Slide09 p.18
     NP.agr = VP.agr          # subject-verb: person and number
+    NP.agr = VP.refl         # reflexive: she ... herself / * she ... themselves
     VP.vform = fin           # verb-form: a statement needs a tensed verb
     NP.case = nom            # case: subject form of a pronoun
 
@@ -46,6 +48,7 @@ S -> V NP VP             # A2 A3 A5  Did | you | help my mother           Slide0
     V.agr = NP.agr           # subject-verb: Does she / * Do she
     V.vpform = VP.vform      # verb-form: did + bare, is + -ing, has + participle
     V.time = VP.time         # time: * Will you come yesterday
+    NP.agr = VP.refl         # reflexive: Did you see yourself
     NP.case = nom            # case
 
 S -> V NP NP             # A4        Is | watermelon | a fruit
@@ -85,6 +88,7 @@ S -> WHADVP V NP VP      # A6        When | did | you | come here         Slide0
     V.agr = NP.agr           # subject-verb
     V.vpform = VP.vform      # verb-form
     V.time = VP.time         # time
+    NP.agr = VP.refl         # reflexive
     NP.case = nom            # case
 
 S -> WHADVP V NP         # A10       Where | is | the school
@@ -96,10 +100,12 @@ S -> WHADVP V NP         # A10       Where | is | the school
 
 S -> WHNP VP             # A7        Who | bought the present             Slide09 p.22
     WHNP.agr = VP.agr        # subject-verb
+    WHNP.agr = VP.refl       # reflexive
     VP.vform = fin           # verb-form
 
 S -> VP                  # A8 A9     Listen to music                      Slide09 p.19
     VP.vform = base          # verb-form: a command uses the bare verb
+    VP.refl = 2sg|2pl        # reflexive: the hidden subject of a command is "you" (Help yourself)
 
 # ============================================================== noun phrase
 
@@ -133,6 +139,8 @@ NP -> NP CC NP           # B8        my mother | and | my father          Slide0
     NP.case <- NP_1.case
     NP.agr <- 3pl
     NP.temporal <- no
+    NP.refl <- NP_1.refl
+    NP.refl <- NP_2.refl
 
 Nom -> N                 #           friend, friends                      Slide09 p.7
     Nom <- N
@@ -147,6 +155,7 @@ Nom -> ADJP Nom          # B5 B6     historical | novels                  Slide0
 Nom -> Nom PP            # B7        fruit | of summer                    Slide09 p.31
     Nom_1.mod != yes         # ambiguity: the phrase attaches to the noun before the adjective does
     Nom <- Nom_1
+    Nom.refl <- PP.refl
 
 Nom -> Nom CC Nom        # B8        culture | and | history              Slide09 p.42
     Nom.agr <- 3pl
@@ -190,6 +199,7 @@ WHADVP -> WRB            # A6        when
 PP -> P NP               # B7 C3     under | this tree, to | music        Slide09 p.38
     NP.case = acc            # case: with me / * with I
     PP.prep <- P.prep
+    PP.refl <- NP.refl
 
 # ============================================================== verb phrase
 # verb with its complements                                              Slide09 pp.38, 52, 56
@@ -202,17 +212,22 @@ VP -> V NP               # C2 C6     bought | a present
     V.frame = NP             # complement
     NP.case = acc            # case
     VP <- V
+    VP.refl <- NP.refl
 
 VP -> V PP               # C3 C6     listen | to music
     V.frame = PP             # complement
     V.prep = PP.prep         # complement: listen to / * listen in
     VP <- V
+    VP.refl <- PP.refl
 
 VP -> V NP PP            # C4        helped | my mother | with dinner
     V.frame = NP_PP          # complement
     V.prep = PP.prep         # complement
     NP.case = acc            # case
+    NP.refl = PP.refl        # reflexive: two reflexives refer to the same subject
     VP <- V
+    VP.refl <- NP.refl
+    VP.refl <- PP.refl
 
 VP -> V NP NP            # C5        bought | my friend | a present
     V.frame = NP_NP          # complement
@@ -220,7 +235,10 @@ VP -> V NP NP            # C5        bought | my friend | a present
     NP_2.case = acc          # case
     NP_2.temporal = no       # ambiguity: "yesterday" is a modifier, not a second object
     NP_1.pro != yes          # ambiguity: "these novels" is one object, not "these" + "novels"
+    NP_1.refl = NP_2.refl    # reflexive
     VP <- V
+    VP.refl <- NP_1.refl
+    VP.refl <- NP_2.refl
 
 VP -> V ADJP             # C6        was | far
     V.frame = ADJP           # complement
@@ -238,6 +256,7 @@ VP -> V VP               # D1 D2 D5 D6   will | help my father
     V.vpform = VP_1.vform    # verb-form: will + bare, be + -ing, have + participle
     V.time = VP_1.time       # time: * will help ... yesterday
     VP <- V
+    VP.refl <- VP_1.refl
 
 # negation
 VP -> V RB VP            # A9 D3 D4  did | not | buy a present
@@ -247,6 +266,7 @@ VP -> V RB VP            # A9 D3 D4  did | not | buy a present
     V.vpform = VP_1.vform    # verb-form
     V.time = VP_1.time       # time
     VP <- V
+    VP.refl <- VP_1.refl
 
 VP -> V RB NP            # D4        is | not | a fruit
     V.aux = yes              # auxiliary
@@ -254,6 +274,7 @@ VP -> V RB NP            # D4        is | not | a fruit
     RB.adv = neg             # adverb
     NP.case = acc            # case
     VP <- V
+    VP.refl <- NP.refl
 
 VP -> V RB ADJP          # D4        was | not | far
     V.aux = yes              # auxiliary
@@ -275,13 +296,16 @@ VP -> V RB PP            # D4        is | not | in our village
     V.prep = PP.prep         # complement
     RB.adv = neg             # adverb
     VP <- V
+    VP.refl <- PP.refl
 
 # optional modifiers, added one at a time                                SLP2 §12.5
 VP -> VP PP              # C7        watched the moonlight | under this tree
     VP_1.frame != VP         # ambiguity: modifiers attach to the main verb, not above an auxiliary
     VP_1.prep != PP.prep     # ambiguity: a phrase the verb asks for is a complement, not a modifier
     PP.prep != of            # ambiguity: "of" phrases modify nouns
+    VP_1.refl = PP.refl      # reflexive
     VP <- VP_1
+    VP.refl <- PP.refl
 
 VP -> VP NP              # C7 B11    came | yesterday
     NP.temporal = yes        # time-noun: only a time expression can modify

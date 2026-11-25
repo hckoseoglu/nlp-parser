@@ -178,6 +178,19 @@ E4.9	+	I read a book every day.
 E4.10	*	I will come last night.
 E4.11	*	We went to the village next year.
 E4.12	*	I came here big night.
+E8.1	+	The students talked about themselves.
+E8.2	+	I bought myself a present.
+E8.3	+	Help yourself.
+E8.4	+	Did you see yourself?
+E8.5	+	We have helped ourselves.
+E8.6	+	The man worked with himself.
+E8.7	*	She helped themselves.
+E8.8	*	The students talked about itself.
+E8.9	*	I bought yourself a present.
+E8.10	*	Help himself.
+E8.11	*	Did you see myself?
+E8.12	*	We have helped myself.
+E8.13	*	The man worked with themselves.
 V1.1	+	She gave the child a book.
 V1.2	+	She gave a book to the child.
 V1.3	+	We talked about the problem.

@@ -1,0 +1,88 @@
+# Independent test set: sentences
+# Written by a separate annotator (an AI agent started for this purpose) that was given only
+# the assignment's description of the task, the vocabulary with its tags and the bracketing
+# guidelines. It did not see the grammar, the checks, the lexicon's features or any project file.
+# The file is its output, unchanged. A = well-formed (40), B = ill-formed with one error each (40).
+# Columns: id, expected (+ good, * bad), category / kind of error, sentence.
+
+A01	+	declarative	She calls me every evening.
+A02	+	declarative	The children played under the old tree.
+A03	+	declarative	My father works in a big company.
+A04	+	declarative	Ali gave his mother a beautiful gift.
+A05	+	declarative	The students are reading a long report.
+A06	+	declarative	We have never seen this man.
+A07	+	declarative	Mary and John live in London.
+A08	+	declarative	I did not hear the question.
+A09	+	declarative	This house is too small for our family.
+A10	+	declarative	Three men were at the meeting yesterday.
+A11	+	declarative	He will start a new job next week.
+A12	+	declarative	The people of this village are very good.
+A13	+	declarative	Ayse often talks about her friends in Ankara.
+A14	+	declarative	They could not find the right room.
+A15	+	declarative	Everyone left the room after the meeting.
+A16	+	declarative	Mehmet has been studying history for two years.
+A17	+	question-yes-no	Did you see the new student today?
+A18	+	question-yes-no	Is your father at home?
+A19	+	question-yes-no	Can they come to the meeting tomorrow?
+A20	+	question-yes-no	Does John know the name of this village?
+A21	+	question-yes-no	Are the children playing with their friends?
+A22	+	question-yes-no	Have you read this book?
+A23	+	question-yes-no	Was the meeting very long?
+A24	+	question-yes-no	Should we ask Ali about the plan?
+A25	+	question-wh	Where do your friends live?
+A26	+	question-wh	Who wrote this report?
+A27	+	question-wh	What did you buy for your mother?
+A28	+	question-wh	Which student found the money?
+A29	+	question-wh	Why did Ayse leave her job?
+A30	+	question-wh	When will the course begin?
+A31	+	question-wh	How did you find this house?
+A32	+	question-wh	Where are my books?
+A33	+	imperative	Give me the book.
+A34	+	imperative	Do not talk during the meeting.
+A35	+	imperative	Read this report before the meeting.
+A36	+	imperative	Put these books in your room.
+A37	+	imperative	Do not go there tonight.
+A38	+	imperative	Listen to your mother and father.
+A39	+	declarative	The book was written by a young woman.
+A40	+	declarative	Music is an important part of our culture.
+
+B01	*	subject-verb agreement	My mother enjoy this music.
+B02	*	subject-verb agreement	The children plays under the tree.
+B03	*	subject-verb agreement	They was at the meeting yesterday.
+B04	*	subject-verb agreement in a question	Does they know the reason?
+B05	*	subject-verb agreement with a coordinated subject	Mary and John lives in London.
+B06	*	determiner-noun number	He wrote a long reports.
+B07	*	determiner-noun number	Do you know those man?
+B08	*	numeral-noun number	We bought two present for our mother.
+B09	*	determiner-noun number	Every students attended the meeting.
+B10	*	quantifier-noun number	She has many friend in Ankara.
+B11	*	tense against time word	She will come here yesterday.
+B12	*	tense against time word	They attended the meeting tomorrow.
+B13	*	tense against time word in a question	Did you see him tomorrow?
+B14	*	verb missing its preposition	We listened the music.
+B15	*	verb missing its preposition	The man looked the house.
+B16	*	verb missing its object	The students found in the room.
+B17	*	verb missing its required place phrase	Put these books.
+B18	*	wrong preposition after adjective	Our house is far of the school.
+B19	*	wrong preposition after verb	Listen at your mother.
+B20	*	wrong verb form after modal	She can reads this book.
+B21	*	wrong verb form after have	I have wrote two reports.
+B22	*	wrong verb form after be	The children are play with their friends.
+B23	*	wrong verb form after does	Does she likes music?
+B24	*	wrong verb form in negative imperative	Do not listening to him.
+B25	*	"to" after a modal	You must to read this book.
+B26	*	pronoun case (object form as subject)	Him bought a new house.
+B27	*	pronoun case (subject form as object)	My mother called I yesterday.
+B28	*	pronoun case after a preposition	Come with we tonight.
+B29	*	question word order (subject before auxiliary)	Why you did leave the meeting?
+B30	*	question word order (main verb before subject)	Where does live your friend?
+B31	*	question without auxiliary	When you came home?
+B32	*	missing determiner	She bought book yesterday.
+B33	*	missing determiner	Is your father good man?
+B34	*	two determiners	The my friend came yesterday.
+B35	*	adjective after the noun	She bought a house big.
+B36	*	two modals	She will can come tomorrow.
+B37	*	missing verb	This house very old.
+B38	*	negation without do	I not like loud music.
+B39	*	negative imperative without do	Not talk during the meeting.
+B40	*	word order (object before verb)	I a new book bought.

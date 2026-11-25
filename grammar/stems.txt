@@ -12,6 +12,7 @@
 #
 # Features set here (all are explained in features.md):
 #   agr, case      person/number and subject/object form of pronouns; number of determiners
+#   refl           person/number that a reflexive pronoun demands of the subject (herself: 3sg)
 #   pro            the determiner can stand alone as a noun phrase (this, some, both)
 #   bare           the noun can stand without a determiner (mass nouns, time words)
 #   temporal, time the noun is a time expression / when it refers to
@@ -37,14 +38,14 @@ him           PRP   agr=3sg   case=acc
 her           PRP   agr=3sg   case=acc
 us            PRP   agr=1pl   case=acc
 them          PRP   agr=3pl   case=acc
-myself        PRP   agr=1sg   case=acc
-yourself      PRP   agr=2sg   case=acc
-himself       PRP   agr=3sg   case=acc
-herself       PRP   agr=3sg   case=acc
-itself        PRP   agr=3sg   case=acc
-ourselves     PRP   agr=1pl   case=acc
-yourselves    PRP   agr=2pl   case=acc
-themselves    PRP   agr=3pl   case=acc
+myself        PRP   agr=1sg   case=acc   refl=1sg
+yourself      PRP   agr=2sg   case=acc   refl=2sg
+himself       PRP   agr=3sg   case=acc   refl=3sg
+herself       PRP   agr=3sg   case=acc   refl=3sg
+itself        PRP   agr=3sg   case=acc   refl=3sg
+ourselves     PRP   agr=1pl   case=acc   refl=1pl
+yourselves    PRP   agr=2pl   case=acc   refl=2pl
+themselves    PRP   agr=3pl   case=acc   refl=3pl
 
 # ---------------------- indefinite pronouns (tagged NN in the Penn Treebank)
 everyone      N     bare=yes
@@ -156,7 +157,7 @@ evening       N     temporal=yes
 buy           V     frame=NP|NP_NP
 enjoy         V     frame=NP
 help          V     frame=NP|NP_PP   prep=with
-tell          V     frame=PP|NP_PP   prep=about
+tell          V     frame=NP|NP_NP|PP|NP_PP   prep=about
 attend        V     frame=NP
 watch         V     frame=NP
 come          V     frame=none

@@ -1,0 +1,209 @@
+# Evaluation set: 100 good and 100 bad sentences.
+# Written by hand after the grammar and the lexicon were finished, as a tester
+# would write them: simple statements, questions and commands built from the
+# words of the lexicon; the bad ones each contain one error of the named kind.
+# The set was fixed before it was run; no sentence was removed or changed
+# because of its result.
+# Columns: id, expected (+ good, * bad), category, sentence.
+
+P001	+	declarative	The children play in the house.
+P002	+	declarative	The students study history at the school.
+P003	+	declarative	They went to the market in the morning.
+P004	+	declarative	I know the name of the company.
+P005	+	declarative	The man gave the woman a present.
+P006	+	declarative	My friends enjoy music.
+P007	+	declarative	Ali reads a book every night.
+P008	+	declarative	The government changed the plan.
+P009	+	declarative	Our family has a big house in Ankara.
+P010	+	declarative	The meeting begins tomorrow.
+P011	+	declarative	She wrote a long report.
+P012	+	declarative	I saw your father at the market yesterday.
+P013	+	declarative	The student asked an important question.
+P014	+	declarative	People need money.
+P015	+	declarative	The company found a new place for the meeting.
+P016	+	declarative	Mary and John live in London.
+P017	+	declarative	Everyone likes good music.
+P018	+	declarative	The women talked about their children.
+P019	+	declarative	He took the children to the school.
+P020	+	declarative	I think about my family every day.
+P021	+	declarative	The old man told us about his life.
+P022	+	declarative	She told me the reason.
+P023	+	declarative	My father keeps the money at home.
+P024	+	declarative	The children heard the music.
+P025	+	copula	The house is very old.
+P026	+	copula	My father is a good man.
+P027	+	copula	The children are in the room.
+P028	+	copula	This problem is different from the first problem.
+P029	+	copula	The fruit was good.
+P030	+	copula	Istanbul is a beautiful place.
+P031	+	copula	These books are new.
+P032	+	copula	The school is near the market.
+P033	+	copula	She became a student last year.
+P034	+	copula	The plan seems good.
+P035	+	copula	I feel bad today.
+P036	+	copula	The world is small.
+P037	+	auxiliary	I will meet my friends tomorrow.
+P038	+	auxiliary	She can read historical novels.
+P039	+	auxiliary	They are watching a program.
+P040	+	auxiliary	We have bought a new house.
+P041	+	auxiliary	You should listen to your mother.
+P042	+	auxiliary	He was working at home yesterday.
+P043	+	auxiliary	The children must go to the school every day.
+P044	+	auxiliary	She has been reading the book.
+P045	+	auxiliary	We will be working tomorrow.
+P046	+	auxiliary	They may come to the meeting.
+P047	+	auxiliary	My mother would like this present.
+P048	+	auxiliary	I could help you tomorrow.
+P049	+	negation	I do not like loud music.
+P050	+	negation	She does not know my name.
+P051	+	negation	They did not come to the meeting yesterday.
+P052	+	negation	The house is not big.
+P053	+	negation	We are not students.
+P054	+	negation	He will not help us.
+P055	+	negation	You must not use this room.
+P056	+	negation	The children were not at home.
+P057	+	negation	I could not find the money.
+P058	+	question-yes-no	Do you like music?
+P059	+	question-yes-no	Does your father work here?
+P060	+	question-yes-no	Did they buy the house?
+P061	+	question-yes-no	Is she your friend?
+P062	+	question-yes-no	Are the children at home?
+P063	+	question-yes-no	Can you help me?
+P064	+	question-yes-no	Will he come tomorrow?
+P065	+	question-yes-no	Was the meeting long?
+P066	+	question-yes-no	Have you read this book?
+P067	+	question-yes-no	Should we go to the market?
+P068	+	question-yes-no	Is this your book?
+P069	+	question-yes-no	Were they listening to music?
+P070	+	question-wh	Where do you live?
+P071	+	question-wh	When will the meeting begin?
+P072	+	question-wh	Why did she leave the company?
+P073	+	question-wh	How did you find the house?
+P074	+	question-wh	Who knows the reason?
+P075	+	question-wh	Who gave you this book?
+P076	+	question-wh	Which student wrote the report?
+P077	+	question-wh	What is your name?
+P078	+	question-wh	Where is the market?
+P079	+	question-wh	Where did you go yesterday?
+P080	+	question-wh	What did you buy?
+P081	+	question-wh	Who is she?
+P082	+	question-wh	When did the students come to the school?
+P083	+	imperative	Come here.
+P084	+	imperative	Read this book.
+P085	+	imperative	Help your friends.
+P086	+	imperative	Give me the book.
+P087	+	imperative	Do not go to the market today.
+P088	+	imperative	Listen to your father.
+P089	+	imperative	Put the money in the room.
+P090	+	imperative	Tell me about your family.
+P091	+	noun-phrase	I bought a book and a present.
+P092	+	noun-phrase	My mother and my father work in Istanbul.
+P093	+	noun-phrase	She likes music and history.
+P094	+	noun-phrase	Two students came to the meeting.
+P095	+	noun-phrase	Both children like fruit.
+P096	+	noun-phrase	Some people do not like loud music.
+P097	+	noun-phrase	Each student has a book.
+P098	+	noun-phrase	I enjoy the music of this country.
+P099	+	noun-phrase	The history of this country is long.
+P100	+	noun-phrase	Nobody came to the meeting.
+
+N001	*	agreement	The children plays in the house.
+N002	*	agreement	My mother buy a new book.
+N003	*	agreement	She like historical novels.
+N004	*	agreement	The students studies history.
+N005	*	agreement	Ali listen to music every night.
+N006	*	agreement	The government change the plan.
+N007	*	agreement	Mary and John lives in London.
+N008	*	agreement	Everyone like good music.
+N009	*	agreement	The house are very old.
+N010	*	agreement	The children is in the room.
+N011	*	agreement	These books is new.
+N012	*	agreement	I is a student.
+N013	*	agreement	They was at home.
+N014	*	agreement	We was working.
+N015	*	agreement	She and I am friends.
+N016	*	determiner-noun	I bought a books.
+N017	*	determiner-noun	This children are good.
+N018	*	determiner-noun	These book is new.
+N019	*	determiner-noun	She has two child.
+N020	*	determiner-noun	Every students came.
+N021	*	determiner-noun	Each children has a book.
+N022	*	determiner-noun	Both student came.
+N023	*	determiner-noun	Many man work here.
+N024	*	determiner-noun	I saw a women.
+N025	*	determiner-noun	I want another books.
+N026	*	bare-noun	I bought book.
+N027	*	bare-noun	She is student.
+N028	*	bare-noun	Child is in the room.
+N029	*	bare-noun	We live in house.
+N030	*	bare-noun	He gave me present.
+N031	*	verb-form	I will met my friends.
+N032	*	verb-form	She can reads novels.
+N033	*	verb-form	They are watch a program.
+N034	*	verb-form	You should listening to your mother.
+N035	*	verb-form	I could not found the money.
+N036	*	verb-form	She has been read the book.
+N037	*	verb-form	We will working tomorrow.
+N038	*	verb-form	They may came to the meeting.
+N039	*	verb-form	Does your father works here?
+N040	*	verb-form	Did they bought the house?
+N041	*	verb-form	Can you helped me?
+N042	*	verb-form	Were they listen to music?
+N043	*	negation	I not like loud music.
+N044	*	negation	She does not knows my name.
+N045	*	negation	They did not came to the meeting.
+N046	*	negation	He not will help us.
+N047	*	negation	We do not are students.
+N048	*	complement	She likes.
+N049	*	complement	We put the book.
+N050	*	complement	He gave.
+N051	*	complement	They went the market.
+N052	*	complement	I listen music.
+N053	*	complement	She looked the house.
+N054	*	complement	The plan seems.
+N055	*	complement	He became.
+N056	*	complement	We talked the problem.
+N057	*	complement	She came the school.
+N058	*	complement	They live a house.
+N059	*	complement	I think my family.
+N060	*	preposition	They went in the market.
+N061	*	preposition	We went on the school.
+N062	*	preposition	I listen at music.
+N063	*	case	Me like music.
+N064	*	case	Him works here.
+N065	*	case	She helped I.
+N066	*	case	They saw we.
+N067	*	case	Us went to the market.
+N068	*	case	I gave he a book.
+N069	*	case	Them are students.
+N070	*	case	Her is my friend.
+N071	*	case	The book is for I.
+N072	*	case	Listen to they.
+N073	*	time	I will meet my friends yesterday.
+N074	*	time	She came tomorrow.
+N075	*	time	They bought the house tomorrow.
+N076	*	time	We will go to the market last week.
+N077	*	time	He worked here next year.
+N078	*	time	I am reading the book yesterday.
+N079	*	time	Did you come tomorrow?
+N080	*	time	Will they come yesterday?
+N081	*	word-order	The house big is.
+N082	*	word-order	I a book bought.
+N083	*	word-order	Where you live?
+N084	*	word-order	When the meeting will begin?
+N085	*	word-order	Why she left the company?
+N086	*	word-order	My the father is good.
+N087	*	word-order	The the house is old.
+N088	*	question	Like you music?
+N089	*	question	Works your father here?
+N090	*	question	Bought they the house?
+N091	*	question	Does she is your friend?
+N092	*	question	Is she likes music?
+N093	*	imperative	Comes here.
+N094	*	imperative	Reads this book.
+N095	*	imperative	Gives me the book.
+N096	*	imperative	Do not goes to the market.
+N097	*	modifier	The house is very.
+N098	*	modifier	She is a very student.
+N099	*	modifier	I bought a book new.
+N100	*	modifier	The quite house is old.

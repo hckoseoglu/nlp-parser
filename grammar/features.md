@@ -1,6 +1,6 @@
 # Features of the grammar
 
-The 13 features of the grammar. Each feature has a fixed set of values, a place where words get it from, and the checks in `grammar.txt` that use it.
+The 14 features of the grammar. Each feature has a fixed set of values, a place where words get it from, and the checks in `grammar.txt` that use it.
 
 ## How feature values work
 
@@ -23,6 +23,7 @@ The 13 features of the grammar. Each feature has a fixed set of values, a place 
 |---|---|---|---|---|---|
 | `agr` | `1sg 2sg 3sg 1pl 2pl 3pl` | person and number | pronouns, nouns, determiners, numbers, tensed verbs; passed up to `Nom`, `NP`, `WHNP`, `VP` | tag (nouns, verbs), word (pronouns, determiners) | `* I buys a gift` · `* a historical novels` |
 | `case` | `nom acc` | subject or object form | pronouns; `NP` | word | `* Her helped me` |
+| `refl` | the values of `agr` | the person and number a reflexive pronoun demands of the subject (*herself*: 3sg) | reflexive pronouns; passed up through `NP`, `PP`, `Nom` to the `VP` | word | `* She helped themselves` |
 | `bare` | `yes no` | can stand without a determiner | nouns; `Nom`; the adjectives *last*, *next* (*last night*) | tag (plural = yes), stem (mass and time nouns = yes) | `* I bought present` |
 | `pro` | `yes no` | the determiner can stand alone as a noun phrase (*this*, *some*, *both*; not *the*, *every*) | determiners | tag (default no), stem | `* The is my friend` |
 | `temporal` | `yes no` | is a time noun | nouns; `Nom`, `NP` | stem | `* We watched the moonlight this tree` |
@@ -50,6 +51,7 @@ The 13 features of the grammar. Each feature has a fixed set of values, a place 
 | Verb / adjective – preposition | `V.prep = PP.prep`, `JJ.prep = PP.prep` | `VP → V PP`, `VP → V NP PP`, `ADJP → JJ PP` |
 | Tense – time expression | `VP_1.time = NP.time`, `V.time = VP.time`, `ADJP.time = Nom_1.time` | `VP → VP NP`, `VP → V VP`, `S → V NP VP`, `Nom → ADJP Nom` |
 | Pronoun case | `NP.case = nom` / `= acc` | `S → NP VP`, `VP → V NP`, `PP → P NP`, ... |
+| Reflexive pronoun – subject | `NP.agr = VP.refl`; in a command `VP.refl = 2sg\|2pl` | `S → NP VP`, `S → V NP VP`, `S → WHADVP V NP VP`, `S → WHNP VP`; `S → VP` |
 | Noun without determiner | `Nom.bare = yes` | `NP → Nom` |
 | Determiner without noun | `DT.pro = yes` | `NP → DT` |
 | Only time nouns modify a verb phrase | `NP.temporal = yes` | `VP → VP NP` |

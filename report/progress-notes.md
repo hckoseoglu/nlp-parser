@@ -682,3 +682,255 @@ By tag: NN 97, NNS 78, NNP 9, verb forms 332 (55–56 per verb tag), MD 9, JJ 36
 - Jurafsky & Martin, SLP2 §5.1 (closed classes; Fig. 5.1, 5.3, 5.4, 5.5); Baayen, Piepenbrock & Gulikers (1995), CELEX.
 - Santorini (1990), Part-of-speech tagging guidelines for the Penn Treebank Project.
 - Browne, Culligan & Phillips (2013), The New General Service List, version 1.2, https://www.newgeneralservicelist.com/new-general-service-list
+
+## Step 9 – Acceptance test on 100 good and 100 bad sentences
+
+Artifacts: `evaluate.py`, `data/eval200.txt`
+
+**What this test is, and what it is not**
+
+- It checks the verdict of the parser: are good sentences accepted and bad ones rejected. It is an accept / reject test.
+- It is not yet the evaluation the assignment asks for ("standard parser evaluation metrics" on about 10 sentences). That one compares the trees the parser outputs with hand-made reference trees (labeled precision and recall, SLP2 §14.7) and is still to be done.
+
+**How the set was made**
+
+- 200 sentences written by hand after the grammar and lexicon were finished, as a tester would: simple statements, questions, commands, built only from words of the lexicon.
+- 100 good sentences in 8 categories (statements 24, *be* sentences 12, auxiliaries 12, negation 9, yes-no questions 12, wh-questions 13, commands 8, noun-phrase variety 10).
+- 100 bad sentences, each with one error of a named kind, 13 kinds: agreement 15, determiner–noun 10, bare noun 5, verb form 12, negation 5, complement 12, preposition 3, case 10, time 8, word order 7, question formation 5, command 4, modifier 4.
+- The set was fixed before the first run (first drafts had 104 and 114 sentences; they were cut to 100 and 100 before running, removing only sentences expected to pass). No sentence was removed or changed because of its result.
+- Caveat for the report: the sentences were written by the same tool that wrote the grammar and knew its limits. Three good sentences that hit known limits were included on purpose because a tester would plausibly write them. An independent person writing the sentences would give a harder test.
+
+**First run (the number to report)**
+
+| | Accepted | Rejected |
+|---|---|---|
+| Good sentences (100) | 96 | 4 |
+| Bad sentences (100) | 1 | 99 |
+
+- Correct verdicts: 195 of 200 (98%). Good accepted 96%, bad rejected 99%.
+- Of the 96 accepted good sentences, 87 have exactly one tree; none has more than two.
+- All 13 kinds of error were caught completely except "preposition" (2 of 3).
+
+**The five wrong verdicts**
+
+| Sentence | Expected | Cause | Kind of problem |
+|---|---|---|---|
+| `She told me the reason.` | accept | *tell* had only the frames with an *about* phrase | lexicon gap; fixed (frames `NP`, `NP_NP` added) |
+| `Where did you go yesterday?` | accept | *go* always requires a *to* phrase or place adverb; the question word stands for it | known design trade-off (Step 5) |
+| `What did you buy?` | accept | question on the object | out of scope (Step 2) |
+| `Who is she?` | accept | a noun phrase after a verb must be in object form; *be* should also allow the subject form | grammar gap, open |
+| `* I listen at music.` | reject | *listen* may stand alone, and *at music* is then accepted as a free modifier like *at home* | cannot be decided by syntax alone |
+
+**After the one lexicon fix**: 196 of 200 (good 97 of 100, bad 99 of 100). The regression set (228 sentences) and the 10 gold trees still pass. Since the fix came from this set, the first-run figures are the honest ones.
+
+**Observation**
+
+- All four remaining errors on good sentences are questions with a question word or a missing complement. Rejection of bad sentences is the strong side of the grammar (99%); the weak side is coverage of question types.
+
+## Step 10 – Parser evaluation: the metrics and what can be cited (plan)
+
+### The standard metrics (SLP2 §14.7; Black et al., 1991)
+
+The PARSEVAL measures compare the tree the parser outputs (hypothesis) with a hand-made reference tree (gold) for the same sentence. A constituent is a labeled stretch of words, e.g. `NP` over words 2–4. A constituent of the hypothesis is **correct** if the gold tree has a constituent with the same start, the same end and the same label.
+
+- **Labeled precision** = correct constituents / all constituents in the hypothesis tree. (How much of what the parser built is right.)
+- **Labeled recall** = correct constituents / all constituents in the gold tree. (How much of the right structure the parser found.)
+- **F1** = 2·P·R / (P + R), one number for both.
+- **Cross-brackets** = number of hypothesis constituents that cross a gold constituent, i.e. gold has `((A B) C)` and the hypothesis `(A (B C))`.
+- Often also reported: **exact match**, the share of sentences whose tree is completely right. SLP2 explains why constituents are preferred: a tree with one wrong constituent and a tree that is mostly wrong both count as "not exact".
+- Reference implementation: `evalb` (Sekine & Collins, 1997). Tag-level nodes are normally not counted.
+
+Worked example with our sentence S1, `I bought a present for my friend yesterday`. Gold: `for my friend` attached to the verb. Hypothesis: the parser's other tree, `for my friend` attached to `present`.
+
+| | Constituents (label, words from–to) |
+|---|---|
+| Gold (12) | S 0–8, NP 0–1, VP 1–8, VP 1–7, **VP 1–4**, **NP 2–4**, Nom 3–4, PP 4–7, NP 5–7, Nom 6–7, NP 7–8, Nom 7–8 |
+| Hypothesis (12) | S 0–8, NP 0–1, VP 1–8, VP 1–7, **NP 2–7**, **Nom 3–7**, Nom 3–4, PP 4–7, NP 5–7, Nom 6–7, NP 7–8, Nom 7–8 |
+
+10 constituents are in both. Precision 10/12 = 83%, recall 10/12 = 83%, F1 = 83%. Cross-brackets: 2 (`NP 2–7` and `Nom 3–7` both cross the gold `VP 1–4`). Exact match: no.
+
+### What an evaluation needs, and what exists
+
+For these metrics every test sentence needs a reference tree **in the conventions of our grammar** (our `Nom` and `ADJP` levels, our attachment of modifiers) and must consist of **words in our lexicon**. No published treebank provides that: the Penn Treebank uses different conventions, a much larger vocabulary and mostly long sentences. So the reference trees have to be drawn by the group, which is also what the assignment describes (about 10 sentences).
+
+| Need | What can be cited |
+|---|---|
+| The metrics | Black et al. (1991), the PARSEVAL proposal; SLP2 §14.7; `evalb` (Sekine & Collins, 1997) |
+| The style of the reference trees | Marcus, Santorini & Marcinkiewicz (1993), Penn Treebank; our own conventions in `data/sentences.md` |
+| Test sentences of the same structures | the web page the assignment took its ten sentences from (cited in the assignment text); more sentences of the same kind can be taken from it and translated |
+| Testing with well-formed and ill-formed items per phenomenon (our accept / reject tests) | TSNLP, Lehmann et al. (1996, COLING): test suites organised by phenomenon with grammatical and ungrammatical items; BLiMP, Warstadt et al. (2020, TACL): 67 sets of 1000 minimal pairs, CC-BY, including subject–verb agreement, determiner–noun agreement and argument structure |
+
+Notes on these sources:
+
+- The assignment's source page (cokbilgi.com) refused the automatic download (HTTP 403); it has to be opened in a browser.
+- BLiMP has the right sentence types (short, simple, one error per pair) but a different vocabulary. Checked on 8 of its sets (8000 pairs): only 25 pairs use nothing but words of our lexicon. Results on those 25:
+
+| BLiMP set | Pairs | Good accepted | Bad rejected |
+|---|---|---|---|
+| Subject–verb agreement, irregular plurals | 7 | 7 | 7 |
+| Determiner–noun agreement (2 sets) | 3 | 2 | 3 |
+| Reflexive (anaphor) number agreement | 15 | 14 | 1 |
+
+  - The two rejected good sentences use *question* as a verb; our lexicon has it only as a noun (one class per headword).
+  - **Finding:** the grammar has no agreement check between a reflexive pronoun and the subject. `* The students have thought about itself` is accepted. This is an agreement type that neither the assignment's list nor our checklist had, found only by the external data.
+
+### Open decisions for the evaluation
+
+1. Which sentences: the assignment's own ten (reference trees exist, but the grammar was built on them, so the score says little) or a new set of 10–20 with trees drawn by a group member before the parser is run.
+2. Ambiguity: the metrics compare one hypothesis tree with one gold tree, but the parser returns all trees. Either a fixed rule picks one, or two scores are reported (first tree, and best tree).
+3. Whether to add reflexive agreement.
+
+## Step 11 – Reflexive agreement added
+
+Artifacts: `grammar/grammar.txt`, `grammar/stems.txt`, `grammar/features.md`, `data/coverage.md` (item E8), `data/tests.txt`
+
+**Why**: the external BLiMP pairs (Step 10) showed that the grammar accepted `* The students have thought about itself`. A reflexive pronoun (*myself, yourself, himself, herself, itself, ourselves, yourselves, themselves*) has to agree with the subject of its sentence in person and number. This is an agreement type that the assignment's list ("not exhaustive") does not name.
+
+**How it works**
+
+The difficulty: the two words that must agree are far apart. The subject is outside the verb phrase, the reflexive can be deep inside it (`The students [have [thought [about themselves]]]`). So the information is carried up, as with the time of `yesterday`:
+
+1. Lexicon: each reflexive has a new feature `refl` with the person and number it demands (`themselves`: `refl=3pl`).
+2. Pass-up statements carry `refl` from the pronoun up to the verb phrase: `PP → P NP`, `Nom → Nom PP`, `VP → V NP`, `VP → V PP`, `VP → V VP` and the other verb-phrase rules (15 pass-up statements).
+3. One check where the verb phrase meets the subject: `NP.agr = VP.refl` in `S → NP VP` and in the question rules. A verb phrase without a reflexive has no `refl`, so the check passes.
+4. In a command the subject is the unspoken *you*: `S → VP` checks `VP.refl = 2sg|2pl` (`Help yourself.` / `* Help himself.`).
+5. If a verb phrase contains two reflexives they must demand the same thing (three checks).
+
+Example: `* The students talked about itself`. `itself` has `refl=3sg`; it travels through `PP → P NP` and `VP → V PP` to the verb phrase; at `S → NP VP` the subject has `agr=3pl`; 3pl and 3sg share nothing; no S.
+
+Grammar now: 49 rules, 116 checks, 61 pass-up statements, 14 features.
+
+**Results**
+
+| Test | Before | After |
+|---|---|---|
+| BLiMP pairs, reflexive number agreement (15 pairs) | 15 of 30 sentences, 0 whole pairs | 29 of 30 sentences, 14 whole pairs |
+| BLiMP pairs, all 25 | 34 of 50 sentences (68%), 9 whole pairs | 48 of 50 sentences (96%), 23 whole pairs |
+| Regression set (now 241 sentences, 13 new for reflexives) | – | 145 of 145 good accepted, 96 of 96 bad rejected |
+| 200-sentence evaluation set | 196 | 196 (unchanged) |
+| Gold trees | 10 of 10 | 10 of 10 |
+
+- The two BLiMP sentences still wrong use *question* as a verb, which our lexicon has only as a noun.
+- Tree validity and the comparison with the independent recognizer were repeated without problems.
+
+**Limitations of the reflexive check** (each verified)
+
+| Behaviour | Why |
+|---|---|
+| `She helped himself.` accepted | only person and number are checked, not gender (BLiMP has a separate set for gender) |
+| `I told her about herself.` rejected | the reflexive is always compared with the subject; English also lets it refer to the object |
+| `Everyone helped themselves.` rejected | *everyone* is singular in our lexicon; English allows *themselves* here |
+| `Who helped themselves?` rejected | *who* is singular in our lexicon |
+
+**Concept for the report**: this is the first check between two words that are not neighbours in the tree and can be arbitrarily far apart. It works with the same two tools as everything else (pass up, then check where the paths meet), which is the point of feature passing in SLP2 §15.3.
+
+## Step 12 – Evaluation with the standard parser metrics
+
+Artifacts: `parseval.py`, `data/sentences.md` (reference trees S1–S10), `data/gold_eval.md` (reference trees for ten new sentences)
+
+**What was measured**
+
+The PARSEVAL measures of Step 10: labeled precision, labeled recall, F1, cross-brackets, plus exact match and tag accuracy. Totals are computed over all constituents of the set together, as the standard program `evalb` does. Tags are not counted as constituents.
+
+**The reference trees**
+
+| Set | Sentences | Constituents | How the trees were made |
+|---|---|---|---|
+| A | the ten well-formed sentences of the assignment | 97 | drawn in Step 1; the grammar was built from them |
+| B | ten new sentences: every tenth good sentence of `eval200.txt` (P005, P015, ..., P095) | 66 | drawn by hand before the parser was run on these sentences |
+
+**One tree against one tree.** The measures need a single parser tree, but the parser returns all trees and cannot rank them. Reported: the *first tree* returned (its position is an accident of rule order), and the *best tree*, the one closest to the reference (an upper bound that uses the reference to choose).
+
+**Results**
+
+| | Set A, first tree | Set A, best tree | Set B, first tree | Set B, best tree |
+|---|---|---|---|---|
+| Sentences with a tree | 10 of 10 | | 10 of 10 | |
+| Labeled precision | 93.9% (92 of 98) | 100% | 97.0% (64 of 66) | 100% |
+| Labeled recall | 94.8% (92 of 97) | 100% | 97.0% (64 of 66) | 100% |
+| F1 | 94.4% | 100% | 97.0% | 100% |
+| Cross-brackets per sentence | 0.50 | 0 | 0.20 | 0 |
+| Exact match | 7 of 10 | 10 of 10 | 9 of 10 | 10 of 10 |
+| Tag accuracy | 100% (70 of 70) | 100% | 100% (52 of 52) | 100% |
+
+Both sets together, first tree: 156 of 164 parser constituents correct (95.1% precision), 156 of 163 reference constituents found (95.7% recall), exact match 16 of 20.
+
+**Reading the results**
+
+- For every one of the 20 sentences the reference tree is among the trees the parser finds (best tree 100%). The grammar can always produce the intended analysis.
+- All errors of the first tree are cases where the sentence has two trees and the other one came first: S1 and S7 (preposition phrase attached to the noun instead of the verb), S3 (`with dinner` attached to `mother` instead of being a complement of *help*), P035 (`bad today` read as a noun phrase, the object of *feel*).
+- So the remaining error is disambiguation, not coverage or agreement. Choosing between such trees needs knowledge the grammar does not have (which attachment is more plausible); statistical parsers do it with probabilities (SLP2 Ch. 14).
+- Relation to the assignment's "60–70% success rate": if success means "the first tree is exactly the reference tree", set A is at 70% and set B at 90%; if it means constituent accuracy, 94–97%; if it means "the correct tree is produced", 100%. The definition should be confirmed with the instructor.
+
+**Limits of this evaluation** (to state in the report)
+
+- Set A was used to build the grammar, so its score is optimistic by construction.
+- The reference trees of both sets were drawn by the AI tool that also wrote the grammar. For set B they were drawn before running the parser, but an annotator who did not write the grammar would be a stronger test. A group member should check every reference tree.
+- 20 sentences and 163 constituents are a small sample.
+
+**Verification of the script**: for S1 the two parser trees were scored by hand in Step 10 (10 of 12 correct with 2 crossing brackets; 12 of 12); the script gives the same numbers.
+
+**Sources to cite**: Black et al. (1991); SLP2 §14.7; Sekine & Collins (1997) for `evalb`.
+
+## Step 13 – Independent test set (written by a separate annotator)
+
+Artifacts: `data/blind_eval.txt` (40 good + 40 bad sentences), `data/blind_gold.md` (reference trees for the 40 good ones)
+
+**Why**: the sentences and reference trees of Steps 9 and 12 were written by the same AI tool that wrote the grammar. That is a bias: the author knows what the grammar handles. The group asked for a test set made without that knowledge.
+
+**How it was made**
+
+- A separate AI agent was started with a fresh context and one message. It was told to use no tools and no files, and it declared at the end that it used none. (The environment cannot technically block file access for such an agent; its usage record shows one tool call, which is consistent with handing back its report.)
+- It was given: the assignment's description of the task (simple sentences, no sub-clauses, statements / commands / questions), the assignment's ten good and six bad example sentences, the vocabulary as word forms with Penn Treebank tags, and the bracketing guidelines with the ten example trees as models.
+- It was not given: the grammar rules, the agreement checks, the features of the words (e.g. which verb takes which complement), the list of constructions the grammar does not cover, any project file, notes or report. It was told not to guess what the grammar covers and not to avoid a sentence whose structure the guidelines do not mention.
+- It produced 40 well-formed sentences with hand-drawn trees (18 statements, 8 yes-no questions, 8 question-word questions, 6 commands) and 40 ill-formed sentences with one labelled error each (33 different labels).
+- Only a format check was run on its output (brackets balanced, words of the tree = sentence, every word in the vocabulary with the tag used): no problems. The output was stored unchanged and then run once.
+- Remaining dependence: the bracketing guidelines come from our grammar, so the annotator knew the shapes of our trees.
+
+**Results, first and only run**
+
+Accept / reject:
+
+| | Accepted | Rejected |
+|---|---|---|
+| Good sentences (40) | 38 | 2 |
+| Bad sentences (40) | 1 | 39 |
+
+Correct verdicts 77 of 80 (96%).
+
+Tree metrics (40 good sentences, 316 reference constituents):
+
+| | First tree | Best tree |
+|---|---|---|
+| Labeled precision | 97.3% (289 of 297) | 99.3% (295 of 297) |
+| Labeled recall | 91.5% (289 of 316) | 93.4% (295 of 316) |
+| F1 | 94.3% | 96.2% |
+| Cross-brackets per sentence | 0.17 | 0.03 |
+| Exact match | 33 of 40 (82%) | 36 of 40 (90%) |
+| Tag accuracy | 94.1% (239 of 254) | 94.1% |
+
+**The errors**
+
+| Sentence | What happened | Kind |
+|---|---|---|
+| `What did you buy for your mother?` | rejected | question on the object: out of scope |
+| `The book was written by a young woman.` | rejected | passive: out of scope |
+| `* Listen at your mother.` | accepted | *listen* can stand alone, so `at your mother` passes as a modifier (same weakness as `I listen at music`, Step 9) |
+| `This house is too small for our family.` | parsed, but not as in the reference | reference: `for our family` belongs to the adjective phrase (`too small for ...`); our grammar only lets *far* and *different* take a preposition phrase, so it attaches the phrase to the verb phrase |
+| `Do not go there tonight.` | parsed, one level differs | reference treats `there` as a modifier added to `go`; our grammar treats it as the required complement of *go* |
+| `Everyone left the room after the meeting.`, `Mehmet has been studying history for two years.`, `Read this report before the meeting.` | correct tree found, but not returned first | two trees (preposition phrase on the verb or on the noun); the wrong one came first |
+
+**Comparison with the sets written by the grammar's author**
+
+| | Own sets (Steps 9, 12) | Independent set |
+|---|---|---|
+| Accept / reject | 97.5% (195 of 200, first run) | 96% (77 of 80) |
+| F1, first tree | 94.4% and 97.0% | 94.3% |
+| Exact match, first tree | 70% and 90% | 82% |
+| Correct tree among the output | 100% | 90% |
+
+- The independent set is harder where it matters: the correct tree was always available on our own sets, but only for 36 of 40 here. Two of the four misses are constructions we declared out of scope (passive, question on the object), which an outsider naturally writes; two are differences in analysis.
+- The agreement checks held: 39 of 40 ill-formed sentences rejected, across 33 kinds of error written without knowledge of our checks.
+- The tag accuracy below 100% comes only from the two rejected sentences (their 15 words have no tags).
+
+**Use in the report**: this set is the one to report as the evaluation, since it is the least biased; the earlier sets are development and sanity checks. Any change to the grammar made because of this set must be reported as made after the evaluation.
