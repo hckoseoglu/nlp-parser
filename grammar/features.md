@@ -57,7 +57,7 @@ The 14 features of the grammar. Each feature has a fixed set of values, a place 
 | Only time nouns modify a verb phrase | `NP.temporal = yes` | `VP → VP NP` |
 | Kind of adverb | `RB.adv = ...` | `ADVP → RB`, `ADJP → RB JJ`, `VP → V RB VP`, ... |
 
-The tense – time check is our own extension; it is not in the course material. Present tense is given `time=pres|fut`, so *I am going tomorrow* is accepted and only real clashes fail (past with *tomorrow*, present or future with *yesterday*).
+The tense – time check is our own extension; it is not in the course material. Present tense is given `time=pres|fut`, so *I am coming tomorrow* is accepted and only real clashes fail (past with *tomorrow*, present or future with *yesterday*).
 
 ## Checks that only remove equivalent analyses (group "ambiguity")
 

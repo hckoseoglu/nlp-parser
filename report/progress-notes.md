@@ -934,3 +934,47 @@ Tree metrics (40 good sentences, 316 reference constituents):
 - The tag accuracy below 100% comes only from the two rejected sentences (their 15 words have no tags).
 
 **Use in the report**: this set is the one to report as the evaluation, since it is the least biased; the earlier sets are development and sanity checks. Any change to the grammar made because of this set must be reported as made after the evaluation.
+
+## Step 14 – The progress report was written in the Google Doc
+
+Artifact: Google Doc "Project 2 Progress Report" (body 10 pages, appendices 7 pages)
+
+**What was done (26.11.2026)**
+
+- At the group's request the AI tool wrote the full text of the report into the Google Doc, section by section, from these notes: Introduction, Scope, Method, Grammar, Agreement, Lexicon, Parser, Results, Acknowledgment, References, and Appendices A (grammar rules), B (feature table, tag features), C (lexicon by tag, verb frames).
+- Style asked for by the group: short and simple sentences, plain words, no long explanations.
+- The acknowledgment section follows `report/ai-usage-log.md` and states that the tool drafted the grammar, lexicon, programs, tests and the report text. The group has to check that it matches what they want to declare, and edit the text so that it is theirs.
+
+**Decisions**
+
+| Decision | Reason |
+|---|---|
+| The independent test set (Step 13) and the assignment's ten sentences are the reported evaluation; the 200-sentence set and the held-out sets are not in the report | space; the independent set is the least biased |
+| Body in 10 pt, single line spacing, compact tables; the appendices start on a new page | the assignment limits the report to 5–10 pages; the body is exactly 10 pages, the appendices are extra |
+| The CKY main loop pseudo-code, the rules of the small phrases (PP, ADJP, ...) and the long PARSEVAL definitions were cut from the body | same page limit; the rules are in Appendix A, the pseudo-code is in Step 6 of these notes for the system paper |
+| Appendix A is `grammar.txt` without the header; seven long comments were shortened to fit the page | readability at 8 pt |
+| Appendix C lists the words by tag and the verb frames, and links to the repository for the full `lexicon.txt` | 707 entries do not fit in a report |
+
+**Corrections found while writing**
+
+- The example "*I am going tomorrow*" (Steps 2 and 5, `features.md`) is rejected by the grammar, because *go* needs a *to* phrase. The right example for "present tense with a future time word" is *I am coming tomorrow* (accepted). `features.md` and the report use it now.
+- "The ten examples have no third-person subject" (Step 2) is wrong (*Watermelon is ...*). The report says instead: no yes-no question with *did*, no positive command, no question with *who*.
+- The checklist has 45 items in groups A–E (plus the vocabulary group V).
+
+**Open points for the group**
+
+- Read the whole report and change what is not in your words; check every number against these notes.
+- Check the determiner list against Santorini (1990) and the closed-class lists against SLP2 §5.1 before the citations stay (Step 8, point 5).
+- Add page numbers (Insert > Page numbers); the tool cannot do this.
+- Export as PDF and send by e-mail before 01.12.2026 23:59.
+
+**Changes after the group's review (29.11.2026)**
+
+- The instructor gives no format for the progress report: "free style", 5–10 pages, PDF by e-mail (assignment text; nothing more in the syllabus). Only the system paper has a template.
+- The group found the Grammar section too detailed. Decision: the body keeps the list of the 10 sentence rules (they show the three sentence types the assignment asks for); the lists of the noun phrase and verb phrase rules were replaced by a short description with a few example rules. All 49 rules stay in Appendix A. The body is now a little over 9 pages.
+- How many test sentences per checklist item: no fixed number. At least one good sentence per item; a bad sentence, different in one point, wherever something can go wrong; more sentences for items with more variants. Counts in `data/tests.txt`: 1 to 13 per item, about 4 on average; 8 items have no bad sentence (A1, B3, B7, B9, C4, C7, C8, D4); E3, E5, E6, E7 are tested through the sentences of B2, B1, D1–D5, C1–C5. The 241 sentences: 171 from the checklist items (105 good, 66 bad), 16 from the assignment, 54 with the larger vocabulary (group V).
+- Still open: the report sentence "Each item has well-formed sentences ... and ill-formed sentences ..." is too strong for the reason above ("Most items also have ill-formed sentences" would be right). The summary line of `data/coverage.md` says 237 test sentences; the test file has 241.
+- Further cuts on 29.11.2026, at the group's request: the paragraphs "Verb complements" and "Tense and time" under Table 3 were shortened; the subsection "Known Limitations" (Table 6) was removed from the report, because the assignment does not ask for it. The limitations stay in these notes (Steps 5, 8, 9, 11, 13) for the system paper and the demo. The feature table in Appendix B is now Table 6. Body: 9 pages; 16 pages in total.
+- Explained to the group: the three lexicon files, "first tree" and "best tree" scores, cross-brackets (5 in total on the assignment sentences: S1 2, S3 1, S7 2, all PP attachment).
+- Later on 29.11.2026, at the group's request: the small text was raised to 11 pt (prose, lists, captions, table text); the code listings and the code cells of the tables stay at 9 pt, because longer lines would wrap. Appendices A–C (rule listing, feature table, lexicon lists) were replaced by one short appendix with links to the files in the GitHub repository; the assignment allows "appendices or links". The whole report is now 10 pages. The links point to the `main` branch, so the repository must be pushed after every change to the linked files (pushed on 29.11.2026).
+- Title block of the report (29.11.2026): title, course and university, group number with the two names, all centered, as in the Project 1 report.
